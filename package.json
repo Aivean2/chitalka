@@ -2,6 +2,7 @@
   "name": "chitalka",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "Читалка книг: текст, голос устройства, работа без интернета",
   "scripts": {
     "fetch": "node build/fetch.js",
