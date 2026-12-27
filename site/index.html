@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Читалка</title>
+<meta name="description" content="Книги для чтения и слушания: работает без интернета, свои fb2 и epub остаются на устройстве.">
+<meta property="og:title" content="Читалка"><meta property="og:description" content="«Война и мир» с кратким пересказом, «Гамлет» в трёх переводах, свои fb2 и epub.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#faf7f0"><link rel="stylesheet" href="style.css"></head>
+<body>
+<main id="lib">
+  <h1>Читалка</h1>
+  <button id="own" class="big">Открыть свою книгу<small>epub или fb2, файл останется на устройстве</small></button>
+  <input id="file" type="file" hidden>
+  <p id="msg" role="status" hidden></p>
+  <div id="books"></div>
+  <details id="about"><summary>Как это работает</summary>
+    <p>Нажмите «Слушать», и голос вашего устройства начнёт читать с того места, которое у вас на экране. Остановите, и текст останется на последней прочитанной фразе. Пока голос читает, нажатие на любую фразу переносит его туда.</p>
+    <p>Открытая книга сохраняется на устройстве и открывается без интернета. На айфоне добавьте читалку на экран «Домой»: иначе Safari может удалить книги, если долго не заходить.</p>
+    <p>Тексты взяты из <a href="https://ru.wikisource.org" target="_blank" rel="noopener">Викитеки</a>, права на них истекли. Пересказ «Войны и мира» написал <a href="https://orbitar.space/u/Aivean2" target="_blank" rel="noopener">Aivean2</a>. <a href="https://orbitar.space/p50863" target="_blank" rel="noopener">Обсуждение и жалобы</a></p>
+  </details>
+</main>
+<main id="read" hidden>
+  <header id="top"><button id="back" aria-label="К списку книг">‹</button><button id="toc"><b id="bt"></b><span id="ct"></span></button><button id="aa" aria-label="Настройки">Аа</button><nav id="eds" aria-label="Издание"></nav></header>
+  <article id="text"></article>
+  <aside id="note" hidden><div id="noteText"></div><button id="noteSay">Прочитать вслух</button><button id="noteX" aria-label="Закрыть">✕</button></aside>
+  <footer id="bar"><button id="prev" aria-label="Фразой раньше">«</button><button id="play" class="big">▶ Слушать</button><button id="next" aria-label="Фразой позже">»</button><button id="rate" aria-label="Скорость">1×</button></footer>
+</main>
+<div id="sheet" hidden><div id="sheetIn" role="dialog" aria-modal="true"></div></div>
+<script src="split.js"></script><script src="parse.js"></script><script src="app.js"></script>
+</body></html>

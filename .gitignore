@@ -1,0 +1,5 @@
+node_modules/
+src/
+site/books/
+ham.json
+__pycache__/
